@@ -15,7 +15,7 @@ export default function BookingStatus() {
   const { id } = useParams();
   const [booking, setBooking] = useState(() => getBooking(id));
   const { notify } = useToast();
-  usePageMeta(booking ? `Booking ${booking.id}` : 'Booking not found');
+  usePageMeta(booking ? `Booking ${booking.id}` : 'Booking not found', undefined, { noindex: true });
 
   if (!booking) return <NotFound />;
 

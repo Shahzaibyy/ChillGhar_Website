@@ -3,7 +3,7 @@ import { SearchX } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function NotFound() {
-  usePageMeta('Page not found');
+  usePageMeta('Page not found', undefined, { noindex: true });
   return (
     <section className="nf">
       <div>

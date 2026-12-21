@@ -5,7 +5,9 @@ import { SERVICES, HOME_FEATURED, bySlug, fromPrice } from '../data/services';
 import { HOME_FAQS } from '../data/faqs';
 import { CITIES } from '../data/cities';
 import { pkr } from '../lib/format';
+import { getSiteUrl, SITE } from '../lib/site';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { useJsonLd } from '../hooks/useJsonLd';
 import ServiceIcon from '../components/ServiceIcon';
 import ServiceTile from '../components/ServiceTile';
 import Accordion from '../components/Accordion';
@@ -58,6 +60,21 @@ function Composer() {
 
 export default function Home() {
   usePageMeta('', 'Book verified women professionals for home cleaning, car and bike wash, laundry, cooking, beauty and care. Flat prices, OTP-safe visits.');
+  const siteUrl = getSiteUrl();
+  const localBusinessSchema = useMemo(() => ({
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: SITE.name,
+    description: SITE.description,
+    url: siteUrl || undefined,
+    email: SITE.email,
+    telephone: SITE.phone,
+    openingHours: 'Mo-Su 08:00-22:00',
+    priceRange: 'PKR',
+    areaServed: CITIES.map((c) => ({ '@type': 'City', name: c.name })),
+  }), [siteUrl]);
+  useJsonLd('ld-local-business', localBusinessSchema);
+
   const featured = useMemo(() => HOME_FEATURED.map(bySlug), []);
   const vehicles = SERVICES.filter((s) => s.category === 'vehicles');
 

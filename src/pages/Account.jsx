@@ -11,7 +11,7 @@ import ServiceIcon from '../components/ServiceIcon';
 import { TextField } from '../components/Field';
 
 export default function Account() {
-  usePageMeta('My account');
+  usePageMeta('My account', undefined, { noindex: true });
   const { user, logout, updateUser } = useAuth();
   const { notify } = useToast();
   const [tab, setTab] = useState('bookings');

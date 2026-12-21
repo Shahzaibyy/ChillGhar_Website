@@ -38,7 +38,7 @@ function Flow({ service }) {
   const navigate = useNavigate();
   const headingRef = useRef(null);
   const cat = categoryOf(service);
-  usePageMeta(`Book ${service.name}`);
+  usePageMeta(`Book ${service.name}`, `Book ${service.name} with verified women pros at a flat price.`, { noindex: true });
 
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState({});
