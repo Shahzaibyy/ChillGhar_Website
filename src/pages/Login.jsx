@@ -8,7 +8,7 @@ import Logo from '../components/Logo';
 import { TextField } from '../components/Field';
 
 export default function Login() {
-  usePageMeta('Log in');
+  usePageMeta('Log in', undefined, { noindex: true });
   const { user, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();

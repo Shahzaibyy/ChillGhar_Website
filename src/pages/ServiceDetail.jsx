@@ -1,9 +1,12 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Check, Clock, BadgeCheck, KeyRound, ArrowRight, Repeat } from 'lucide-react';
 import { bySlug, categoryOf, byCategory } from '../data/services';
+import { CITIES } from '../data/cities';
 import { pkr, duration } from '../lib/format';
+import { getSiteUrl, SITE } from '../lib/site';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { useJsonLd } from '../hooks/useJsonLd';
 import PageHero from '../components/PageHero';
 import ServiceIcon from '../components/ServiceIcon';
 import ServiceTile from '../components/ServiceTile';
@@ -22,6 +25,37 @@ function Detail({ service }) {
   const pkg = service.packages.find((p) => p.id === pkgId);
   const related = byCategory(service.category).filter((s) => s.slug !== service.slug).slice(0, 5);
   usePageMeta(service.name, service.blurb);
+
+  const siteUrl = getSiteUrl();
+  const serviceSchema = useMemo(() => ({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.name,
+    description: service.blurb,
+    serviceType: cat.name,
+    provider: { '@type': 'Organization', name: SITE.name, url: siteUrl || undefined },
+    areaServed: CITIES.map((c) => ({ '@type': 'City', name: c.name })),
+    offers: service.packages.map((p) => ({
+      '@type': 'Offer',
+      name: p.name,
+      description: p.detail,
+      price: p.price,
+      priceCurrency: 'PKR',
+    })),
+  }), [service, cat.name, siteUrl]);
+
+  const breadcrumbSchema = useMemo(() => ({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl ? `${siteUrl}/` : '/' },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: siteUrl ? `${siteUrl}/services` : '/services' },
+      { '@type': 'ListItem', position: 3, name: service.name, item: siteUrl ? `${siteUrl}/services/${service.slug}` : `/services/${service.slug}` },
+    ],
+  }), [service.name, service.slug, siteUrl]);
+
+  useJsonLd('ld-service', serviceSchema);
+  useJsonLd('ld-breadcrumb', breadcrumbSchema);
 
   return (
     <>
